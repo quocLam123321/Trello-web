@@ -12,6 +12,7 @@ import Button from '@mui/material/Button'
 import PersonAddAltIcon from '@mui/icons-material/PersonAddAlt'
 import { capitalizeFirstLetter } from '~/utils/formatters'
 
+
 const menuStyle = {
   color: 'primary.main',
   bgcolor: (theme) => theme.palette.mode === 'dark' ? '#2c3e50' : 'white',
@@ -43,12 +44,14 @@ function BoardBar({ board }) {
         alignItems: 'center',
         gap: 2
       }}>
-        <Chip
-          sx={menuStyle}
-          icon={<DashboardIcon />}
-          label={board?.title}
-          clickable
-        />
+        <Tooltip title={board?.description}>
+          <Chip
+            sx={menuStyle}
+            icon={<DashboardIcon />}
+            label={board?.title}
+            clickable
+          />
+        </Tooltip>
         <Chip
           sx={menuStyle}
           icon={<VpnLockIcon />}
