@@ -11,7 +11,7 @@ function Board() {
 
   useEffect(() => {
     //call api
-    const boardId = '6944e6e084012bea954184c8'
+    const boardId = '6948b9f414db435d9f884c37'
     fetchBoarDetailsAPI(boardId)
       .then(board => {
         setBoard(board)
