@@ -36,7 +36,9 @@ function CardDetail({ card }) {
       sx={{
         cursor: 'pointer',
         boxShadow: '0 1px 1px rgba(0,0,0,0.2)',
-        display: card?.FE_placeholderCard ? 'none' : 'block'
+        display: card?.FE_placeholderCard ? 'none' : 'block',
+        border: '1px solid transparent',
+        '&:hover': { borderColor: (theme) => theme.palette.primary.main },
         // overflow: card?.FE_placeholderCard ? 'hidden' : 'unset',
         // height: card?.FE_placeholderCard ? '0px' : 'unset'
       }}>
