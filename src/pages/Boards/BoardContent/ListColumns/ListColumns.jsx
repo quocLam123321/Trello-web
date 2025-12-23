@@ -7,6 +7,7 @@ import CloseIcon from '@mui/icons-material/Close'
 
 import { SortableContext, horizontalListSortingStrategy } from '@dnd-kit/sortable'
 import { useState } from 'react'
+import { toast } from 'react-toastify'
 
 function ListColumns({ columns }) {
 
@@ -20,7 +21,7 @@ function ListColumns({ columns }) {
 
   const addNewColumn = () => {
     if (!newColumnTitle) {
-      // console.error('newColumnTitle is empty')
+      toast.error('Please enter column title!', { position: 'bottom-right' })
       return
     }
     // console.log('newColumnTitle : ', newColumnTitle)
