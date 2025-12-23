@@ -3,6 +3,9 @@ import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 import Menu from '@mui/material/Menu'
 import MenuItem from '@mui/material/MenuItem'
+import { useState } from 'react'
+import TextField from '@mui/material/TextField'
+import CloseIcon from '@mui/icons-material/Close'
 
 import Divider from '@mui/material/Divider'
 import ListItemText from '@mui/material/ListItemText'
@@ -51,6 +54,29 @@ function Column({ column }) {
 
   // phải bọc div ở đây vì vấn đề chiều cao của column khi kéo thả sẽ có bug kiểu kiểu flickering
   const orderedCards = mapOrder(column?.cards, column?.cardOrderIds, '_id')
+
+  //add new card
+  const [openNewCardForm, setOpenNewCardForm] = useState(false)
+  const [newCardTitle, setNewCardTitle] = useState('')
+
+  const toggleOpenNewCardForm = () => {
+    setOpenNewCardForm(!openNewCardForm)
+    setNewCardTitle('')
+  }
+
+  const addNewCard = () => {
+    if (!newCardTitle) {
+      // console.error('newCardTitle is empty')
+      return
+    }
+    // console.log('newCardTitle : ', newCardTitle)
+    //call api
+
+    // đóng trạng thái
+    toggleOpenNewCardForm()
+    setNewCardTitle('')
+  }
+
   return (
     <div ref={setNodeRef} style={dndKitColumnStyle} {...attributes} >
       {/* Box Column 01 */}
@@ -95,11 +121,12 @@ function Column({ column }) {
               anchorEl={anchorEl}
               open={open}
               onClose={handleClose}
+              onClick={handleClose}
               MenuListProps={{
                 'aria-labelledby': 'basic-column-dropdown'
               }}
             >
-              <MenuItem>
+              <MenuItem onClick={toggleOpenNewCardForm}>
                 <ListItemIcon> <AddCardIcon fontSize="small" /></ListItemIcon>
                 <ListItemText>Add new card</ListItemText>
               </MenuItem>
@@ -133,15 +160,57 @@ function Column({ column }) {
         {/* Box Column Footer */}
         <Box sx={{
           height: (theme) => theme.trelloCustom.columnFooterHeight,
-          p: 2,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between'
+          p: '16px 10px'
         }}>
-          <Button startIcon={<AddCardIcon />}> Add new card</Button>
-          <Tooltip title="Drag to move">
-            <DragHandleIcon sx={{ cursor: 'pointer' }} />
-          </Tooltip>
+          {!openNewCardForm
+            ? <Box sx={{
+              height: '100%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between'
+            }}>
+              <Button onClick={toggleOpenNewCardForm} startIcon={<AddCardIcon />}> Add new card</Button>
+              <Tooltip title="Drag to move">
+                <DragHandleIcon sx={{ cursor: 'pointer' }} />
+              </Tooltip>
+            </Box>
+            : <Box sx={{
+              height: '100%',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 1
+            }}>
+              <TextField
+                data-no-dnd='true'
+                id="outlined-search"
+                label="Enter card title..."
+                type="text"
+                size='small'
+                autoFocus
+                sx={{ minWidth: 120 }}
+                value={newCardTitle}
+                onChange={(e) => setNewCardTitle(e.target.value)}
+              />
+              <Button
+                data-no-dnd='true'
+                onClick={addNewCard}
+                variant='contained' color='success' size='small'
+                sx={{
+                  boxShadow: 'none',
+                  border: '0.5px solid',
+                  borderColor: (theme) => theme.palette.success.main,
+                  '&:hover': {
+                    bgcolor: (theme) => theme.palette.success.main
+                  }
+                }}
+              >Add</Button>
+              <CloseIcon
+                onClick={toggleOpenNewCardForm}
+                fontSize='small'
+                sx={{ color: 'white', cursor: 'pointer', '&:hover': { color: (theme) => theme.palette.warning.light } }}
+              />
+            </Box>
+          }
         </Box>
       </Box>
     </div>
