@@ -6,6 +6,8 @@ import BoardBar from './BoardBar/BoardBar'
 import BoardContent from './BoardContent/BoardContent'
 import { mockData } from '~/apis/mock-data'
 import { createNewCardAPI, createNewColumnAPI, fetchBoarDetailsAPI } from '~/apis'
+import { cloneDeep, isEmpty } from 'lodash'
+import { generatePlaceholderCard } from '~/utils/formatters'
 
 function Board() {
   const [board, setBoard] = useState(null)
@@ -15,6 +17,14 @@ function Board() {
     const boardId = '6948b9f414db435d9f884c37'
     fetchBoarDetailsAPI(boardId)
       .then(board => {
+        // xử lý vấn đề placeholderCard
+        board.columns.forEach(column => {
+          if (isEmpty(column.cards)) {
+            column.cards = [generatePlaceholderCard(column)]
+            column.cardOrderIds = [generatePlaceholderCard(column)._id]
+            console.log('chạy vào đây')
+          }
+        })
         setBoard(board)
       })
   }, [])
@@ -25,9 +35,16 @@ function Board() {
       ...newColumnData,
       boardId: board._id
     })
-    console.log('createdColumn : ', createdColumn)
+    // console.log('createdColumn : ', createdColumn)
+
+    createdColumn.cards = [generatePlaceholderCard(createdColumn)]
+    createdColumn.cardOrderIds = [generatePlaceholderCard(createdColumn)._id]
 
     // update state board
+    const newBoard = cloneDeep(board)
+    newBoard.columns.push(createdColumn)
+    newBoard.columnOrderIds.push(createdColumn._id)
+    setBoard(newBoard)
   }
 
   // call api tạo mới card
@@ -39,6 +56,13 @@ function Board() {
     console.log('createdCard : ', createdCard)
 
     // update state board
+    const newBoard = cloneDeep(board)
+    const columnToUpdate = newBoard.columns.find(column => column._id === createdCard.columnId)
+    if (columnToUpdate) {
+      columnToUpdate.cards.push(createdCard)
+      columnToUpdate.cardOrderIds.push(createdCard._id)
+    }
+    setBoard(newBoard)
   }
 
   return (
