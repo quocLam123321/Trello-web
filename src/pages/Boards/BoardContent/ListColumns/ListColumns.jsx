@@ -9,7 +9,7 @@ import { SortableContext, horizontalListSortingStrategy } from '@dnd-kit/sortabl
 import { useState } from 'react'
 import { toast } from 'react-toastify'
 
-function ListColumns({ columns }) {
+function ListColumns({ columns, createNewColumn, createNewCard }) {
 
   const [openNewColumnForm, setOpenNewColumnForm] = useState(false)
   const [newColumnTitle, setNewColumnTitle] = useState('')
@@ -19,13 +19,16 @@ function ListColumns({ columns }) {
     setNewColumnTitle('')
   }
 
-  const addNewColumn = () => {
+  const addNewColumn = async () => {
     if (!newColumnTitle) {
       toast.error('Please enter column title!', { position: 'bottom-right' })
       return
     }
     // console.log('newColumnTitle : ', newColumnTitle)
-    //call api
+    const newColumnData = {
+      title: newColumnTitle
+    }
+    await createNewColumn(newColumnData)
 
     // đóng trạng thái
     toggleOpenNewColumnForm()
@@ -45,7 +48,7 @@ function ListColumns({ columns }) {
         overflowX: 'auto',
         overflowY: 'hidden'
       }}>
-        {columns?.map(column => <Column key={column._id} column={column} />)}
+        {columns?.map(column => <Column key={column._id} column={column} createNewCard={createNewCard} />)}
         {/* Box Add new Column */}
         {!openNewColumnForm
           ? <Box onClick={toggleOpenNewColumnForm} sx={{

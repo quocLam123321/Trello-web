@@ -31,7 +31,7 @@ const ACTIVE_DRAG_ITEM_TYPE = {
 }
 
 
-function BoardContent({ board }) {
+function BoardContent({ board, createNewColumn, createNewCard }) {
   // nếu dùng pointerSensor mặc định thì phải kết hợp với thuộc tính CSS touchAction: 'none': ở những phần tử kéo thả - nhưng vẫn còn bug
   // const pointerSensor = useSensor(PointerSensor, { activationConstraint: { distance: 10 } })
 
@@ -333,7 +333,11 @@ function BoardContent({ board }) {
         p: '10px 0',
         display: 'flex'
       }}>
-        <ListColumns columns={orderedColumnsSate} />
+        <ListColumns
+          columns={orderedColumnsSate}
+          createNewColumn={createNewColumn}
+          createNewCard={createNewCard}
+        />
         <DragOverlay dropAnimation={customDropAnimation}>
           {!activeDragItemType && null}
           {activeDragItemType === ACTIVE_DRAG_ITEM_TYPE.COLUMN && <Column column={activeDragItemData} />}
