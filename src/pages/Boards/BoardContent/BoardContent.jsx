@@ -31,7 +31,7 @@ const ACTIVE_DRAG_ITEM_TYPE = {
 }
 
 
-function BoardContent({ board, createNewColumn, createNewCard }) {
+function BoardContent({ board, createNewColumn, createNewCard, moveColumns }) {
   // nếu dùng pointerSensor mặc định thì phải kết hợp với thuộc tính CSS touchAction: 'none': ở những phần tử kéo thả - nhưng vẫn còn bug
   // const pointerSensor = useSensor(PointerSensor, { activationConstraint: { distance: 10 } })
 
@@ -248,6 +248,9 @@ function BoardContent({ board, createNewColumn, createNewCard }) {
       // const dndOrderedColumnsIds = dndOrderedColumns.map(column => column._id)
       // console.log('dndOrderedColumns: ', dndOrderedColumns)
       // console.log('dndOrderedColumnsIds: ', dndOrderedColumnsIds) // sau này làm backend mình sẽ update columnOrderIds trong db
+
+      moveColumns(dndOrderedColumns)
+
       setOrderedColumnsSate(dndOrderedColumns)
     }
     // những dự liệu sau khi kéo thả này luôn phải đưa về giá trị null mặc đinh ban đầu
