@@ -8,6 +8,11 @@ export const fetchBoarDetailsAPI = async (boardId) => {
   return response.data
 }
 
+export const updateBoardDetailsApi = async (boardId, updateBoard) => {
+  const response = await axios.put(`${API_ENDPOINT}/v1/boards/${boardId}`, updateBoard)
+  return response.data
+}
+
 // Columns
 export const createNewColumnAPI = async (newColumnData) => {
   const response = await axios.post(`${API_ENDPOINT}/v1/columns`, newColumnData)
