@@ -5,9 +5,18 @@ import AppBar from '~/components/AppBar/AppBar'
 import BoardBar from './BoardBar/BoardBar'
 import BoardContent from './BoardContent/BoardContent'
 import { mockData } from '~/apis/mock-data'
-import { createNewCardAPI, createNewColumnAPI, fetchBoarDetailsAPI, updateBoardDetailsApi } from '~/apis'
+import Box from '@mui/material/Box'
+import {
+  createNewCardAPI,
+  createNewColumnAPI,
+  fetchBoarDetailsAPI,
+  updateBoardDetailsApi,
+  updateColumnDetailsApi
+} from '~/apis'
 import { cloneDeep, isEmpty } from 'lodash'
 import { generatePlaceholderCard } from '~/utils/formatters'
+import { mapOrder } from '~/utils/sort'
+import { CircularProgress, Typography } from '@mui/material'
 
 function Board() {
   const [board, setBoard] = useState(null)
@@ -17,14 +26,20 @@ function Board() {
     const boardId = '6948b9f414db435d9f884c37'
     fetchBoarDetailsAPI(boardId)
       .then(board => {
+        // sort luôn ở đây
+        board.columns = mapOrder(board.columns, board.columnOrderIds, '_id')
+
         // xử lý vấn đề placeholderCard
         board.columns.forEach(column => {
           if (isEmpty(column.cards)) {
             column.cards = [generatePlaceholderCard(column)]
             column.cardOrderIds = [generatePlaceholderCard(column)._id]
-            console.log('chạy vào đây')
+          } else {
+            // sort card
+            column.cards = mapOrder(column.cards, column.cardOrderIds, '_id')
           }
         })
+        console.log('board : ', board)
         setBoard(board)
       })
   }, [])
@@ -78,6 +93,36 @@ function Board() {
     await updateBoardDetailsApi(board._id, { columnOrderIds: dndOrderedColumnsIds })
   }
 
+  // xử lý kéo thả card trong cùng 1 column ta chỉ cần update cardOrderIds của column đó
+  const moveCardInTheSameColumn = async (dndOrderedCards, dndOrderedCardsIds, columnId) => {
+    // update state board
+    const newBoard = cloneDeep(board)
+    const columnToUpdate = newBoard.columns.find(column => column._id === columnId)
+    if (columnToUpdate) {
+      columnToUpdate.cards = dndOrderedCards
+      columnToUpdate.cardOrderIds = dndOrderedCardsIds
+    }
+    setBoard(newBoard)
+    // call api
+    updateColumnDetailsApi(columnId, { cardOrderIds: dndOrderedCardsIds })
+  }
+
+  if (!board) {
+    return (
+      <Box sx={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 2,
+        width: '100vw',
+        height: '100vh'
+      }}>
+        <CircularProgress />
+        <Typography>Loading board ...</Typography>
+      </Box>
+    )
+  }
+
   return (
     <Container disableGutters maxWidth={false} sx={{ height: '100vh' }}>
       <AppBar />
@@ -87,6 +132,7 @@ function Board() {
         createNewColumn={createNewColumn}
         createNewCard={createNewCard}
         moveColumns={moveColumns}
+        moveCardInTheSameColumn={moveCardInTheSameColumn}
       />
     </Container>
   )
