@@ -21,7 +21,6 @@ import AddCardIcon from '@mui/icons-material/AddCard'
 import Button from '@mui/material/Button'
 import DragHandleIcon from '@mui/icons-material/DragHandle'
 import ListCards from './ListCards/ListCards'
-import { mapOrder } from '~/utils/sort'
 
 import { useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
@@ -54,7 +53,8 @@ function Column({ column, createNewCard }) {
   }
 
   // phải bọc div ở đây vì vấn đề chiều cao của column khi kéo thả sẽ có bug kiểu kiểu flickering
-  const orderedCards = mapOrder(column?.cards, column?.cardOrderIds, '_id')
+  // card đã được sort ở component cha rồi
+  const orderedCards = column.cards
 
   //add new card
   const [openNewCardForm, setOpenNewCardForm] = useState(false)

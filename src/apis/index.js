@@ -19,6 +19,11 @@ export const createNewColumnAPI = async (newColumnData) => {
   return response.data
 }
 
+export const updateColumnDetailsApi = async (columnId, updateColumn) => {
+  const response = await axios.put(`${API_ENDPOINT}/v1/columns/${columnId}`, updateColumn)
+  return response.data
+}
+
 // Cards
 export const createNewCardAPI = async (newCardData) => {
   const response = await axios.post(`${API_ENDPOINT}/v1/cards`, newCardData)

@@ -1,7 +1,6 @@
 
 import Box from '@mui/material/Box'
 import ListColumns from './ListColumns/ListColumns'
-import { mapOrder } from '~/utils/sort'
 
 import Column from './ListColumns/Column/Column'
 import CardDetail from './ListColumns/Column/ListCards/CardDetail/CardDetail'
@@ -31,7 +30,7 @@ const ACTIVE_DRAG_ITEM_TYPE = {
 }
 
 
-function BoardContent({ board, createNewColumn, createNewCard, moveColumns }) {
+function BoardContent({ board, createNewColumn, createNewCard, moveColumns, moveCardInTheSameColumn }) {
   // nếu dùng pointerSensor mặc định thì phải kết hợp với thuộc tính CSS touchAction: 'none': ở những phần tử kéo thả - nhưng vẫn còn bug
   // const pointerSensor = useSensor(PointerSensor, { activationConstraint: { distance: 10 } })
 
@@ -56,8 +55,8 @@ function BoardContent({ board, createNewColumn, createNewCard, moveColumns }) {
   const lastOverId = useRef(null)
 
   useEffect(() => {
-    const orderedColumns = mapOrder(board?.columns, board?.columnOrderIds, '_id')
-    setOrderedColumnsSate(orderedColumns)
+    // columns đã được sort ở thằng component cha rồi
+    setOrderedColumnsSate(board.columns)
   }, [board])
 
   const findColumnByCardId = cardId => orderedColumnsSate.find(column => column?.cards?.map(card => card._id)?.includes(cardId))
@@ -219,10 +218,12 @@ function BoardContent({ board, createNewColumn, createNewCard, moveColumns }) {
         // console.log('hành động kéo thả card trong cùng 1 column')
         // việc kéo thả card trong cùng 1 column ko khác gì so với kéo column trong boardContent
         const oldCardIndex = oldColumnWhenDraggingCard?.cards?.findIndex(card => card._id === activeDragItemId) //lấy vị trí cũ từ oldColumnWhenDraggingCard
+
         const newCardIndex = overColumn?.cards?.findIndex(card => card._id === overCardId) //lấy vị trí mới từ overColumn
 
         const dndOrderedCards = arrayMove(oldColumnWhenDraggingCard?.cards, oldCardIndex, newCardIndex)
         // console.log('dndOrderedCards: ', dndOrderedCards)
+        const dndOrderedCardsIds = dndOrderedCards.map(card => card._id)
 
         setOrderedColumnsSate(prevColumns => {
           // clone mảng orderedColumnsSate cũ ra một cái mới để xử lý data rồi return - cập nhật lại orderedColumnsSate mới
@@ -231,9 +232,10 @@ function BoardContent({ board, createNewColumn, createNewCard, moveColumns }) {
           const targetColumn = nextColumns.find(column => column._id === overColumn._id)
           // update 2 giá trị mới trong targetColumn là cards và cardOrderIds
           targetColumn.cards = dndOrderedCards
-          targetColumn.cardOrderIds = dndOrderedCards.map(card => card._id)
+          targetColumn.cardOrderIds = dndOrderedCardsIds
           return nextColumns
         })
+        moveCardInTheSameColumn(dndOrderedCards, dndOrderedCardsIds, oldColumnWhenDraggingCard._id)
       }
     }
 
@@ -249,9 +251,9 @@ function BoardContent({ board, createNewColumn, createNewCard, moveColumns }) {
       // console.log('dndOrderedColumns: ', dndOrderedColumns)
       // console.log('dndOrderedColumnsIds: ', dndOrderedColumnsIds) // sau này làm backend mình sẽ update columnOrderIds trong db
 
+      setOrderedColumnsSate(dndOrderedColumns)
       moveColumns(dndOrderedColumns)
 
-      setOrderedColumnsSate(dndOrderedColumns)
     }
     // những dự liệu sau khi kéo thả này luôn phải đưa về giá trị null mặc đinh ban đầu
     setActiveDragItemData(null)
