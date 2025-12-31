@@ -30,7 +30,14 @@ const ACTIVE_DRAG_ITEM_TYPE = {
 }
 
 
-function BoardContent({ board, createNewColumn, createNewCard, moveColumns, moveCardInTheSameColumn }) {
+function BoardContent({
+  board,
+  createNewColumn,
+  createNewCard,
+  moveColumns,
+  moveCardInTheSameColumn,
+  moveCardToDifferentColumn
+}) {
   // nếu dùng pointerSensor mặc định thì phải kết hợp với thuộc tính CSS touchAction: 'none': ở những phần tử kéo thả - nhưng vẫn còn bug
   // const pointerSensor = useSensor(PointerSensor, { activationConstraint: { distance: 10 } })
 
@@ -69,7 +76,8 @@ function BoardContent({ board, createNewColumn, createNewCard, moveColumns, move
     activeDraggingCardData,
     overCardId,
     active,
-    over
+    over,
+    triggerFrom
   ) => {
     setOrderedColumnsSate(prevColumns => {
       // tìm vị trí index của overCard trong column đích (nơi activeCard đang kéo sắp được thả)
@@ -119,6 +127,16 @@ function BoardContent({ board, createNewColumn, createNewCard, moveColumns, move
       // console.log('nextActiveColumn: ', nextActiveColumn)
       // console.log('nextOverColumn: ', nextOverColumn)
       // console.log('nextColumns: ', nextColumns)
+
+      if (triggerFrom === 'handleDragEnd') {
+        moveCardToDifferentColumn(
+          activeDraggingCardId,
+          oldColumnWhenDraggingCard._id,
+          nextOverColumn._id,
+          nextColumns
+        )
+      }
+
       return nextColumns
     })
   }
@@ -171,7 +189,8 @@ function BoardContent({ board, createNewColumn, createNewCard, moveColumns, move
         activeDraggingCardData,
         overCardId,
         active,
-        over
+        over,
+        'handleDragOver'
       )
     }
   }
@@ -212,7 +231,8 @@ function BoardContent({ board, createNewColumn, createNewCard, moveColumns, move
           activeDraggingCardData,
           overCardId,
           active,
-          over
+          over,
+          'handleDragEnd'
         )
       } else {
         // console.log('hành động kéo thả card trong cùng 1 column')

@@ -8,8 +8,13 @@ export const fetchBoarDetailsAPI = async (boardId) => {
   return response.data
 }
 
-export const updateBoardDetailsApi = async (boardId, updateBoard) => {
+export const updateBoardDetailsAPI = async (boardId, updateBoard) => {
   const response = await axios.put(`${API_ENDPOINT}/v1/boards/${boardId}`, updateBoard)
+  return response.data
+}
+
+export const moveCardToDifferentColumnAPI = async (updateData) => {
+  const response = await axios.put(`${API_ENDPOINT}/v1/boards/supports/moving_card`, updateData)
   return response.data
 }
 
@@ -19,7 +24,7 @@ export const createNewColumnAPI = async (newColumnData) => {
   return response.data
 }
 
-export const updateColumnDetailsApi = async (columnId, updateColumn) => {
+export const updateColumnDetailsAPI = async (columnId, updateColumn) => {
   const response = await axios.put(`${API_ENDPOINT}/v1/columns/${columnId}`, updateColumn)
   return response.data
 }

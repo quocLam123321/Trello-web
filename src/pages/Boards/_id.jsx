@@ -10,8 +10,9 @@ import {
   createNewCardAPI,
   createNewColumnAPI,
   fetchBoarDetailsAPI,
-  updateBoardDetailsApi,
-  updateColumnDetailsApi
+  moveCardToDifferentColumnAPI,
+  updateBoardDetailsAPI,
+  updateColumnDetailsAPI
 } from '~/apis'
 import { cloneDeep, isEmpty } from 'lodash'
 import { generatePlaceholderCard } from '~/utils/formatters'
@@ -90,7 +91,7 @@ function Board() {
     setBoard(newBoard)
 
     // call api
-    await updateBoardDetailsApi(board._id, { columnOrderIds: dndOrderedColumnsIds })
+    await updateBoardDetailsAPI(board._id, { columnOrderIds: dndOrderedColumnsIds })
   }
 
   // xử lý kéo thả card trong cùng 1 column ta chỉ cần update cardOrderIds của column đó
@@ -104,9 +105,33 @@ function Board() {
     }
     setBoard(newBoard)
     // call api
-    updateColumnDetailsApi(columnId, { cardOrderIds: dndOrderedCardsIds })
+    updateColumnDetailsAPI(columnId, { cardOrderIds: dndOrderedCardsIds })
   }
 
+  /**
+   * Khi di chuyển card sang column khác
+   * B1: update cardOrderIds của column ban đầu => xóa cardId của cái card vừa kéo đi
+   * B2: update cardOrderIds của column đích => thêm cardId của cái card vừa kéo đến vào column đích
+   * B3: update lại columnId của cái card vừa kéo đó thành column đích
+   */
+  const moveCardToDifferentColumn = async (currentCardId, oldColumnId, newColumnId, dndOrderedColumns) => {
+    console.log('🚀 ~ moveCardToDifferentColumn ~ dndOrderedColumns:', dndOrderedColumns)
+    // update state board
+    const dndOrderedColumnsIds = dndOrderedColumns.map(column => column._id)
+    const newBoard = cloneDeep(board)
+    newBoard.columns = dndOrderedColumns
+    newBoard.columnOrderIds = dndOrderedColumnsIds
+    setBoard(newBoard)
+
+    // call api
+    moveCardToDifferentColumnAPI({
+      currentCardId,
+      oldColumnId,
+      oldCardOrderIds: dndOrderedColumns.find(column => column._id === oldColumnId)?.cardOrderIds,
+      newColumnId,
+      newCardOrderIds: dndOrderedColumns.find(column => column._id === newColumnId)?.cardOrderIds
+    })
+  }
   if (!board) {
     return (
       <Box sx={{
@@ -133,6 +158,7 @@ function Board() {
         createNewCard={createNewCard}
         moveColumns={moveColumns}
         moveCardInTheSameColumn={moveCardInTheSameColumn}
+        moveCardToDifferentColumn={moveCardToDifferentColumn}
       />
     </Container>
   )
