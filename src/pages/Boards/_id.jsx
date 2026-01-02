@@ -75,9 +75,17 @@ function Board() {
     const newBoard = cloneDeep(board)
     const columnToUpdate = newBoard.columns.find(column => column._id === createdCard.columnId)
     if (columnToUpdate) {
-      columnToUpdate.cards.push(createdCard)
-      columnToUpdate.cardOrderIds.push(createdCard._id)
+      if (columnToUpdate.cards.some(card => card.FE_placeholderCard)) {
+        // nếu cái column đó chưa có card nào (có 1 cái placeholderCard) thì ta sẽ gán lại data là mảng có 1 phần tử luôn
+        columnToUpdate.cards = [createdCard]
+        columnToUpdate.cardOrderIds = [createdCard._id]
+      } else {
+        // ngược lại nếu column đã có data thì ta mới push card mới vào
+        columnToUpdate.cards.push(createdCard)
+        columnToUpdate.cardOrderIds.push(createdCard._id)
+      }
     }
+    console.log('🚀 ~ createNewCard ~ columnToUpdate:', columnToUpdate)
     setBoard(newBoard)
   }
 
@@ -124,10 +132,14 @@ function Board() {
     setBoard(newBoard)
 
     // call api
+    let oldCardOrderIds = dndOrderedColumns.find(column => column._id === oldColumnId)?.cardOrderIds
+    if (oldCardOrderIds[0].includes('placeholder-card')) {
+      oldCardOrderIds = []
+    }
     moveCardToDifferentColumnAPI({
       currentCardId,
       oldColumnId,
-      oldCardOrderIds: dndOrderedColumns.find(column => column._id === oldColumnId)?.cardOrderIds,
+      oldCardOrderIds,
       newColumnId,
       newCardOrderIds: dndOrderedColumns.find(column => column._id === newColumnId)?.cardOrderIds
     })
