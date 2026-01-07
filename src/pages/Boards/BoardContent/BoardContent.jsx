@@ -36,7 +36,8 @@ function BoardContent({
   createNewCard,
   moveColumns,
   moveCardInTheSameColumn,
-  moveCardToDifferentColumn
+  moveCardToDifferentColumn,
+  deleteColumnDetails
 }) {
   // nếu dùng pointerSensor mặc định thì phải kết hợp với thuộc tính CSS touchAction: 'none': ở những phần tử kéo thả - nhưng vẫn còn bug
   // const pointerSensor = useSensor(PointerSensor, { activationConstraint: { distance: 10 } })
@@ -362,6 +363,7 @@ function BoardContent({
           columns={orderedColumnsSate}
           createNewColumn={createNewColumn}
           createNewCard={createNewCard}
+          deleteColumnDetails={deleteColumnDetails}
         />
         <DragOverlay dropAnimation={customDropAnimation}>
           {!activeDragItemType && null}

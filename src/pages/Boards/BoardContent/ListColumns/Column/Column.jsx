@@ -25,9 +25,10 @@ import ListCards from './ListCards/ListCards'
 import { useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { toast } from 'react-toastify'
+import { useConfirm } from 'material-ui-confirm'
 
 
-function Column({ column, createNewCard }) {
+function Column({ column, createNewCard, deleteColumnDetails }) {
 
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: column._id,
@@ -80,6 +81,19 @@ function Column({ column, createNewCard }) {
     // đóng trạng thái
     toggleOpenNewCardForm()
     setNewCardTitle('')
+  }
+
+  // xử lý xóa một column và card trong column
+  const confirmDeleteColumn = useConfirm()
+  const handleDeleteColumn = () => {
+    confirmDeleteColumn({
+      'title': 'Delete column?',
+      'description': 'Are you sure you want to delete this column?',
+      'confirmationText': 'Confirm',
+      'cancellationText': 'Cancel'
+    }).then(() => {
+      deleteColumnDetails(column._id)
+    }).catch(() => {})
   }
 
   return (
@@ -148,7 +162,9 @@ function Column({ column, createNewCard }) {
                 <ListItemText>Paste</ListItemText>
               </MenuItem>
               <Divider />
-              <MenuItem>
+              <MenuItem
+                onClick={handleDeleteColumn}
+              >
                 <ListItemIcon><DeleteForeverIcon fontSize="small" /></ListItemIcon>
                 <ListItemText>Remove this column</ListItemText>
               </MenuItem>
