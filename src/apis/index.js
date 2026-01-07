@@ -29,6 +29,11 @@ export const updateColumnDetailsAPI = async (columnId, updateColumn) => {
   return response.data
 }
 
+export const deleteColumnDetailsAPI = async (columnId) => {
+  const response = await axios.delete(`${API_ENDPOINT}/v1/columns/${columnId}`)
+  return response.data
+}
+
 // Cards
 export const createNewCardAPI = async (newCardData) => {
   const response = await axios.post(`${API_ENDPOINT}/v1/cards`, newCardData)

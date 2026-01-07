@@ -9,6 +9,7 @@ import Box from '@mui/material/Box'
 import {
   createNewCardAPI,
   createNewColumnAPI,
+  deleteColumnDetailsAPI,
   fetchBoarDetailsAPI,
   moveCardToDifferentColumnAPI,
   updateBoardDetailsAPI,
@@ -18,6 +19,7 @@ import { cloneDeep, isEmpty } from 'lodash'
 import { generatePlaceholderCard } from '~/utils/formatters'
 import { mapOrder } from '~/utils/sort'
 import { CircularProgress, Typography } from '@mui/material'
+import { toast } from 'react-toastify'
 
 function Board() {
   const [board, setBoard] = useState(null)
@@ -144,6 +146,22 @@ function Board() {
       newCardOrderIds: dndOrderedColumns.find(column => column._id === newColumnId)?.cardOrderIds
     })
   }
+
+  // api xóa column và card bên trong
+  const deleteColumnDetails = async (columnId) => {
+    console.log('🚀 ~ deleteColumnDetails ~ columnId:', columnId)
+    // update state board
+    const newBoard = cloneDeep(board)
+    newBoard.columns = newBoard.columns.filter(column => column._id !== columnId)
+    newBoard.columnOrderIds = newBoard.columnOrderIds.filter(column_Id => column_Id !== columnId)
+    setBoard(newBoard)
+    // call api
+    await deleteColumnDetailsAPI(columnId).then(res => {
+      toast.success(res?.deleteResult, { position: 'bottom-right' })
+      console.log('🚀 ~ deleteColumnDetails ~ res:', res)
+    })
+  }
+
   if (!board) {
     return (
       <Box sx={{
@@ -165,12 +183,15 @@ function Board() {
       <AppBar />
       <BoardBar board={board} />
       <BoardContent
+
         board={board}
         createNewColumn={createNewColumn}
         createNewCard={createNewCard}
         moveColumns={moveColumns}
         moveCardInTheSameColumn={moveCardInTheSameColumn}
         moveCardToDifferentColumn={moveCardToDifferentColumn}
+        deleteColumnDetails={deleteColumnDetails}
+
       />
     </Container>
   )
