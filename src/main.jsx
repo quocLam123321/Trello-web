@@ -11,18 +11,22 @@ import 'react-toastify/dist/ReactToastify.css'
 // cấu hình mui dialog
 import { ConfirmProvider } from 'material-ui-confirm'
 
+// redux
+import { Provider } from 'react-redux'
+import { store } from '~/redux/store'
+
 ReactDOM.createRoot(document.getElementById('root')).render(
-  // <React.StrictMode>
-  <CssVarsProvider theme={theme}>
-    <ConfirmProvider defaultOptions={{
-      'confirmationButtonProps' : { color: 'success', variant: 'outlined' },
-      'cancellationButtonProps' : { color: 'warning' },
-      'allowClose' : false
-    }}>
-      <CssBaseline />
-      <App />
-      <ToastContainer/>
-    </ConfirmProvider>
-  </CssVarsProvider>
-  // </React.StrictMode>
+  <Provider store={store}>
+    <CssVarsProvider theme={theme}>
+      <ConfirmProvider defaultOptions={{
+        'confirmationButtonProps' : { color: 'success', variant: 'outlined' },
+        'cancellationButtonProps' : { color: 'warning' },
+        'allowClose' : false
+      }}>
+        <CssBaseline />
+        <App />
+        <ToastContainer/>
+      </ConfirmProvider>
+    </CssVarsProvider>
+  </Provider>
 )

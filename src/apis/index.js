@@ -3,10 +3,11 @@ import axios from 'axios'
 import { API_ENDPOINT } from '~/utils/constant'
 
 // Boards
-export const fetchBoarDetailsAPI = async (boardId) => {
-  const response = await axios.get(`${API_ENDPOINT}/v1/boards/${boardId}`)
-  return response.data
-}
+// đã đưa vào redux
+// export const fetchBoarDetailsAPI = async (boardId) => {
+//   const response = await axios.get(`${API_ENDPOINT}/v1/boards/${boardId}`)
+//   return response.data
+// }
 
 export const updateBoardDetailsAPI = async (boardId, updateBoard) => {
   const response = await axios.put(`${API_ENDPOINT}/v1/boards/${boardId}`, updateBoard)
