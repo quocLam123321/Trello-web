@@ -21,17 +21,20 @@ import {
   selectCurrentActiveBoard
 } from '~/redux/activeBoard/activeBoardSlice'
 import { useDispatch, useSelector } from 'react-redux'
+// routerDom
+import { useParams } from 'react-router-dom'
 
 function Board() {
   const dispatch = useDispatch()
   const board = useSelector(selectCurrentActiveBoard)
   // const [board, setBoard] = useState(null)
 
+  const { boardId } = useParams()
+
   useEffect(() => {
     //call api
-    const boardId = '6948b9f414db435d9f884c37'
     dispatch(fetchBoarDetailsAPI(boardId))
-  }, [dispatch])
+  }, [dispatch, boardId])
 
 
   // xử lý kéo thả columns

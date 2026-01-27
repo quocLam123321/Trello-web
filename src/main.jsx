@@ -15,18 +15,29 @@ import { ConfirmProvider } from 'material-ui-confirm'
 import { Provider } from 'react-redux'
 import { store } from '~/redux/store'
 
+// cấu hình react router DOM với BrowserRouter
+import { BrowserRouter } from 'react-router-dom'
+
 ReactDOM.createRoot(document.getElementById('root')).render(
-  <Provider store={store}>
-    <CssVarsProvider theme={theme}>
-      <ConfirmProvider defaultOptions={{
-        'confirmationButtonProps' : { color: 'success', variant: 'outlined' },
-        'cancellationButtonProps' : { color: 'warning' },
-        'allowClose' : false
-      }}>
-        <CssBaseline />
-        <App />
-        <ToastContainer/>
-      </ConfirmProvider>
-    </CssVarsProvider>
-  </Provider>
+  <BrowserRouter
+    basename='/'
+    future={{
+      v7_startTransition: true,
+      v7_relativeSplatPath: true
+    }}
+  >
+    <Provider store={store}>
+      <CssVarsProvider theme={theme}>
+        <ConfirmProvider defaultOptions={{
+          'confirmationButtonProps' : { color: 'success', variant: 'outlined' },
+          'cancellationButtonProps' : { color: 'warning' },
+          'allowClose' : false
+        }}>
+          <CssBaseline />
+          <App />
+          <ToastContainer/>
+        </ConfirmProvider>
+      </CssVarsProvider>
+    </Provider>
+  </BrowserRouter>
 )
