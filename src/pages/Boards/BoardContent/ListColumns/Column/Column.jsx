@@ -232,7 +232,10 @@ function Column({ column }) {
               alignItems: 'center',
               justifyContent: 'space-between'
             }}>
-              <Button onClick={toggleOpenNewCardForm} startIcon={<AddCardIcon />}> Add new card</Button>
+              <Button
+                onClick={toggleOpenNewCardForm}
+                startIcon={<AddCardIcon />}>
+                Add new card</Button>
               <Tooltip title="Drag to move">
                 <DragHandleIcon sx={{ cursor: 'pointer' }} />
               </Tooltip>
@@ -255,6 +258,7 @@ function Column({ column }) {
                 onChange={(e) => setNewCardTitle(e.target.value)}
               />
               <Button
+                className='interceptor-loading'
                 data-no-dnd='true'
                 onClick={addNewCard}
                 variant='contained' color='success' size='small'

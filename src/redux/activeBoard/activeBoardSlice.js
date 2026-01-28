@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
-import axios from 'axios'
+import authorizedAxiosInstance from '~/utils/authorizeAxios'
 import { API_ENDPOINT } from '~/utils/constant'
 import { generatePlaceholderCard } from '~/utils/formatters'
 import { isEmpty } from 'lodash'
@@ -14,7 +14,7 @@ const initialState = {
 export const fetchBoarDetailsAPI = createAsyncThunk(
   'activeBoard/fetchBoarDetailsAPI', // tên fuc call api thường = slice name + func name
   async (boardId) => {
-    const response = await axios.get(`${API_ENDPOINT}/v1/boards/${boardId}`)
+    const response = await authorizedAxiosInstance.get(`${API_ENDPOINT}/v1/boards/${boardId}`)
     return response.data
   }
 )
