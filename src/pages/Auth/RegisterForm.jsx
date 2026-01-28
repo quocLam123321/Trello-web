@@ -31,7 +31,6 @@ function RegisterForm() {
   const submitRegister = (data) => {
     console.log('submitLogIn', data)
   }
-  console.log('error : ', errors)
   return (
     <form onSubmit={handleSubmit(submitRegister)}>
       <Zoom in={true} style={{ transitionDelay: '200ms' }}>
@@ -175,6 +174,7 @@ function RegisterForm() {
           </Box>
           <CardActions sx={{ padding: '0 1em 1em 1em' }}>
             <Button
+              className='interceptor-loading'
               type="submit"
               variant="contained"
               color="primary"
