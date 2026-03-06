@@ -5,7 +5,6 @@ import AppBar from '~/components/AppBar/AppBar'
 import BoardBar from './BoardBar/BoardBar'
 import BoardContent from './BoardContent/BoardContent'
 // import { mockData } from '~/apis/mock-data'
-import Box from '@mui/material/Box'
 import {
   moveCardToDifferentColumnAPI,
   updateBoardDetailsAPI,
@@ -13,7 +12,6 @@ import {
 } from '~/apis'
 import { cloneDeep } from 'lodash'
 // import { mapOrder } from '~/utils/sort'
-import { CircularProgress, Typography } from '@mui/material'
 //redux
 import {
   fetchBoarDetailsAPI,
@@ -23,6 +21,7 @@ import {
 import { useDispatch, useSelector } from 'react-redux'
 // routerDom
 import { useParams } from 'react-router-dom'
+import PageLoadingSpinner from '~/components/Loading/PageLoadingSpinner'
 
 function Board() {
   const dispatch = useDispatch()
@@ -94,19 +93,7 @@ function Board() {
   }
 
   if (!board) {
-    return (
-      <Box sx={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: 2,
-        width: '100vw',
-        height: '100vh'
-      }}>
-        <CircularProgress />
-        <Typography>Loading board ...</Typography>
-      </Box>
-    )
+    return <PageLoadingSpinner caption="Loading board..." />
   }
 
   return (
