@@ -1,4 +1,5 @@
 
+import { toast } from 'react-toastify'
 import authorizedAxiosInstance from '~/utils/authorizeAxios'
 import { API_ENDPOINT } from '~/utils/constant'
 
@@ -38,5 +39,18 @@ export const deleteColumnDetailsAPI = async (columnId) => {
 // Cards
 export const createNewCardAPI = async (newCardData) => {
   const response = await authorizedAxiosInstance.post(`${API_ENDPOINT}/v1/cards`, newCardData)
+  return response.data
+}
+
+// Users
+export const registerUserAPI = async (newUserData) => {
+  const response = await authorizedAxiosInstance.post(`${API_ENDPOINT}/v1/users/register`, newUserData)
+  toast.success('Account created successfully! Please check and verify your account before logging in!', { theme: 'colored' })
+  return response.data
+}
+
+export const verifyUserAPI = async (data) => {
+  const response = await authorizedAxiosInstance.post(`${API_ENDPOINT}/v1/users/verify`, data)
+  toast.success('Your account has been verified! Now you can login to enjoy our services!', { theme: 'colored' })
   return response.data
 }
