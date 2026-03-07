@@ -1,5 +1,5 @@
 // TrungQuanDev: https://youtube.com/@trungquandev
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Avatar from '@mui/material/Avatar'
@@ -23,15 +23,29 @@ import {
 } from '~/utils/validators'
 // field error alert
 import FieldErrorAlert from '~/components/Form/FieldErrorAlert'
+import { useDispatch } from 'react-redux'
+import { loginUserAPI } from '~/redux/user/userSlice'
+import { toast } from 'react-toastify'
 
 function LoginForm() {
   // react hook form
   const { register, handleSubmit, formState: { errors } } = useForm()
   let [searchParams] = useSearchParams()
   const { verifiedEmail, registeredEmail } = Object.fromEntries([...searchParams])
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
 
   const submitLogIn = (data) => {
-    console.log('submitLogIn', data)
+    const { email, password } = data
+
+    toast.promise(
+      dispatch(loginUserAPI({ email, password })),
+      { pending: 'Login in progress...' }
+    ).then(res => {
+      console.log('🚀 ~ submitLogIn ~ res:', res)
+      // đoạn này kiểm tra không có lỗi (login thành công) thì redirect đến routes /
+      if (!res.error) navigate('/')
+    })
   }
   return (
     <form onSubmit={handleSubmit(submitLogIn)}>

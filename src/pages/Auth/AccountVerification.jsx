@@ -27,7 +27,7 @@ function AccountVerification() {
   }
 
   // nếu chưa verify xong thì hiển thị loading
-  if (verified) {
+  if (!verified) {
     return <PageLoadingSpinner caption="Verifying your account..." />
   }
 

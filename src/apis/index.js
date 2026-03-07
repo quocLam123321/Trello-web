@@ -50,7 +50,7 @@ export const registerUserAPI = async (newUserData) => {
 }
 
 export const verifyUserAPI = async (data) => {
-  const response = await authorizedAxiosInstance.post(`${API_ENDPOINT}/v1/users/verify`, data)
+  const response = await authorizedAxiosInstance.put(`${API_ENDPOINT}/v1/users/verify`, data)
   toast.success('Your account has been verified! Now you can login to enjoy our services!', { theme: 'colored' })
   return response.data
 }
