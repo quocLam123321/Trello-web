@@ -18,6 +18,11 @@ import { store } from '~/redux/store'
 // cấu hình react router DOM với BrowserRouter
 import { BrowserRouter } from 'react-router-dom'
 
+// redux persist
+import { PersistGate } from 'redux-persist/integration/react'
+import { persistStore } from 'redux-persist'
+const persistor = persistStore(store)
+
 ReactDOM.createRoot(document.getElementById('root')).render(
   <BrowserRouter
     basename='/'
@@ -27,17 +32,19 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     }}
   >
     <Provider store={store}>
-      <CssVarsProvider theme={theme}>
-        <ConfirmProvider defaultOptions={{
-          'confirmationButtonProps' : { color: 'success', variant: 'outlined' },
-          'cancellationButtonProps' : { color: 'warning' },
-          'allowClose' : false
-        }}>
-          <CssBaseline />
-          <App />
-          <ToastContainer/>
-        </ConfirmProvider>
-      </CssVarsProvider>
+      <PersistGate persistor={persistor}>
+        <CssVarsProvider theme={theme}>
+          <ConfirmProvider defaultOptions={{
+            'confirmationButtonProps' : { color: 'success', variant: 'outlined' },
+            'cancellationButtonProps' : { color: 'warning' },
+            'allowClose' : false
+          }}>
+            <CssBaseline />
+            <App />
+            <ToastContainer/>
+          </ConfirmProvider>
+        </CssVarsProvider>
+      </PersistGate>
     </Provider>
   </BrowserRouter>
 )

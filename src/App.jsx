@@ -1,10 +1,24 @@
 import Board from '~/pages/Boards/_id'
-import { Routes, Route, Navigate } from 'react-router-dom'
+import { Routes, Route, Navigate, Outlet } from 'react-router-dom'
 import NotFound from './pages/404/NotFound'
 import Auth from './pages/Auth/Auth'
 import AccountVerification from './pages/Auth/AccountVerification'
+// redux
+import { useSelector } from 'react-redux'
+import { selectCurrentUser } from '~/redux/user/userSlice'
+import { toast } from 'react-toastify'
+
+// protected route
+const ProtectedRoute = ({ currentUser }) => {
+  if (!currentUser) {
+    toast.error('You need to login first')
+    return <Navigate to='/login' replace={true} />
+  }
+  return <Outlet />
+}
 
 function App() {
+  const currentUser = useSelector(selectCurrentUser)
   return (
     <Routes>
       {/* Redirect Route */}
@@ -13,9 +27,10 @@ function App() {
         // Thực hành dễ hiểu hơn bằng cách nhấn Go Home từ trang 404 xong thử quay lại bằng nút back của trình duyệt giữa 2 trường hợp có replace hoặc không có.
         <Navigate to={'/boards/6948b9f414db435d9f884c37'} replace={true}/>
       }/>
-
-      {/* Board details */}
-      <Route path='boards/:boardId' element={<Board />} />
+      <Route element={<ProtectedRoute currentUser={currentUser} />} >
+        {/* Board details */}
+        <Route path='boards/:boardId' element={<Board />} />
+      </Route>
 
       {/* Authentication */}
       <Route path='/login' element={<Auth />}/>
