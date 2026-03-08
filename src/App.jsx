@@ -6,12 +6,10 @@ import AccountVerification from './pages/Auth/AccountVerification'
 // redux
 import { useSelector } from 'react-redux'
 import { selectCurrentUser } from '~/redux/user/userSlice'
-import { toast } from 'react-toastify'
 
 // protected route
 const ProtectedRoute = ({ currentUser }) => {
   if (!currentUser) {
-    toast.error('You need to login first')
     return <Navigate to='/login' replace={true} />
   }
   return <Outlet />
