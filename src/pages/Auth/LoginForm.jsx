@@ -42,7 +42,6 @@ function LoginForm() {
       dispatch(loginUserAPI({ email, password })),
       { pending: 'Login in progress...' }
     ).then(res => {
-      console.log('🚀 ~ submitLogIn ~ res:', res)
       // đoạn này kiểm tra không có lỗi (login thành công) thì redirect đến routes /
       if (!res.error) navigate('/')
     })

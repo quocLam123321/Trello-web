@@ -1,4 +1,5 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
+import { toast } from 'react-toastify'
 import authorizedAxiosInstance from '~/utils/authorizeAxios'
 import { API_ENDPOINT } from '~/utils/constant'
 
@@ -12,6 +13,15 @@ export const loginUserAPI = createAsyncThunk(
   'user/loginUserAPI', // tên fuc call api thường = slice name + func name
   async (data) => {
     const response = await authorizedAxiosInstance.post(`${API_ENDPOINT}/v1/users/login`, data)
+    return response.data
+  }
+)
+
+export const logoutUserAPI = createAsyncThunk(
+  'user/logoutUserAPI', // tên fuc call api thường = slice name + func name
+  async (showSuccessMessage = true) => {
+    const response = await authorizedAxiosInstance.delete(`${API_ENDPOINT}/v1/users/logout`)
+    if (showSuccessMessage) toast.success('You have been logged out successfully!', { theme: 'colored' })
     return response.data
   }
 )
@@ -31,6 +41,10 @@ export const userSlice = createSlice({
 
       // update lại dữ liệu của currentUser
       state.currentUser = user
+    })
+    builder.addCase(logoutUserAPI.fulfilled, (state) => {
+      // update lại dữ liệu của currentUser
+      state.currentUser = null
     })
   }
 })
