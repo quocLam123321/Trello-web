@@ -16,6 +16,7 @@ import Tooltip from '@mui/material/Tooltip'
 import HelpOutlineIcon from '@mui/icons-material/HelpOutline'
 import Profiles from './Menus/Profiles'
 import LibraryAddIcon from '@mui/icons-material/LibraryAdd'
+import { Link } from 'react-router-dom'
 
 function AppBar() {
   return (
@@ -34,14 +35,16 @@ function AppBar() {
         gap: 2
       }}>
         <AppsIcon sx={{ color: 'primary.main' }} />
-        <Box sx={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 0.5
-        }}>
-          <SvgIcon component={TrelloIcon} inheritViewBox sx={{ color: 'primary.main' }} fontSize="small" />
-          <Typography variant="span" sx={{ fontSize: '1.2rem', color: 'primary.main', fontWeight: 'bold' }}>Trello</Typography>
-        </Box>
+        <Link to="/">
+          <Box sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 0.5
+          }}>
+            <SvgIcon component={TrelloIcon} inheritViewBox sx={{ color: 'primary.main' }} fontSize="small" />
+            <Typography variant="span" sx={{ fontSize: '1.2rem', color: 'primary.main', fontWeight: 'bold' }}>Trello</Typography>
+          </Box>
+        </Link>
         <Box sx={{
           display: { xs: 'none', md: 'flex' },
           alignItems: 'center',

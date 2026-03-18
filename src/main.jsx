@@ -1,3 +1,4 @@
+import GlobalStyles from '@mui/material/GlobalStyles'
 import CssBaseline from '@mui/material/CssBaseline'
 // import React from 'react'
 import ReactDOM from 'react-dom/client'
@@ -43,6 +44,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             'cancellationButtonProps' : { color: 'warning' },
             'allowClose' : false
           }}>
+            <GlobalStyles styles={{ a: { textDecoration: 'none' } }} />
             <CssBaseline />
             <App />
             <ToastContainer/>

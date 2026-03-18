@@ -6,6 +6,7 @@ import AccountVerification from './pages/Auth/AccountVerification'
 // redux
 import { useSelector } from 'react-redux'
 import { selectCurrentUser } from '~/redux/user/userSlice'
+import Settings from './pages/Settings/Settings'
 
 // protected route
 const ProtectedRoute = ({ currentUser }) => {
@@ -28,6 +29,9 @@ function App() {
       <Route element={<ProtectedRoute currentUser={currentUser} />} >
         {/* Board details */}
         <Route path='boards/:boardId' element={<Board />} />
+        {/* User settings */}
+        <Route path='settings/account' element={<Settings />} />
+        <Route path='settings/security' element={<Settings />} />
       </Route>
 
       {/* Authentication */}
