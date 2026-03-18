@@ -61,7 +61,6 @@ authorizedAxiosInstance.interceptors.response.use(
     // lấy những req  đang bị lỗi
     const originalRequest = error.config
     if (error.response?.status === 410 && !originalRequest._retry) {
-      console.log('CHẠY VÀO ĐÂY')
       // gán giá trị cho _retry để refresh token chỉ gọi 1 lần tại 1 thời điểm
       originalRequest._retry = true
       if (!refreshTokenPromise) {

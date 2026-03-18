@@ -26,6 +26,14 @@ export const logoutUserAPI = createAsyncThunk(
   }
 )
 
+export const updateUserAPI = createAsyncThunk(
+  'user/updateUserAPI', // tên fuc call api thường = slice name + func name
+  async (data) => {
+    const response = await authorizedAxiosInstance.put(`${API_ENDPOINT}/v1/users/update`, data)
+    return response.data
+  }
+)
+
 // khởi tạo slice trong kho lưu trữ - redux store
 export const userSlice = createSlice({
   name: 'user',
@@ -45,6 +53,13 @@ export const userSlice = createSlice({
     builder.addCase(logoutUserAPI.fulfilled, (state) => {
       // update lại dữ liệu của currentUser
       state.currentUser = null
+    })
+    builder.addCase(updateUserAPI.fulfilled, (state, action) => {
+      // action.payload ở đây chính là cái response.data của hàm call api trả về
+      const user = action.payload
+
+      // update lại dữ liệu của currentUser
+      state.currentUser = user
     })
   }
 })
