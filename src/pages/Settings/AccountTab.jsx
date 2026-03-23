@@ -47,7 +47,7 @@ function AccountTab() {
 
   const submitChangeGeneralInformation = (data) => {
     const { displayName } = data
-    console.log('displayName: ', displayName)
+    // console.log('displayName: ', displayName)
 
     // Nếu không có sự thay đổi gì về displayname thì không làm gì cả
     if (displayName === currentUser?.displayName) return
@@ -64,8 +64,9 @@ function AccountTab() {
   }
   const uploadAvatar = (e) => {
     // Lấy file thông qua e.target?.files[0] và validate nó trước khi xử lý
-    console.log('e.target?.files[0]: ', e.target?.files[0])
-    const error = singleFileValidator(e.target?.files[0])
+    // console.log('e.target?.files[0]: ', e.target?.files[0])
+    const currentFile = e.target?.files[0]
+    const error = singleFileValidator(currentFile)
     if (error) {
       toast.error(error)
       return
@@ -73,14 +74,26 @@ function AccountTab() {
 
     // Sử dụng FormData để xử lý dữ liệu liên quan tới file khi gọi API
     let reqData = new FormData()
-    reqData.append('avatar', e.target?.files[0])
+    reqData.append('avatar', currentFile)
     // Cách để log được dữ liệu thông qua FormData
-    console.log('reqData: ', reqData)
-    for (const value of reqData.values()) {
-      console.log('reqData Value: ', value)
-    }
+    // console.log('reqData: ', reqData)
+    // for (const value of reqData.values()) {
+    //   console.log('reqData Value: ', value)
+    // }
 
     // Gọi API...
+    toast.promise(
+      dispatch(updateUserAPI(reqData)),
+      { pending: 'Updating...' }
+    ).then(res => {
+      // update thành công thì làm gì tiếp tùy dự án
+      if (!res.error) {
+        toast.success('Your account has been updated successfully!', { theme: 'colored' })
+      }
+    }).finally(() => {
+      // lưu ý: dù call api thành công hay hay không thì cũng phải clear giá trị của file input, nếu không thì sẽ không thể chọn cùng một file liên tiếp được
+      e.target.value = ''
+    })
   }
 
   return (
