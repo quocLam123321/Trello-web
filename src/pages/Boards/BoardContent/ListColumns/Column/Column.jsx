@@ -27,7 +27,7 @@ import { CSS } from '@dnd-kit/utilities'
 import { toast } from 'react-toastify'
 import { useConfirm } from 'material-ui-confirm'
 
-import { createNewCardAPI, deleteColumnDetailsAPI } from '~/apis'
+import { createNewCardAPI, deleteColumnDetailsAPI, updateColumnDetailsAPI } from '~/apis'
 import { cloneDeep } from 'lodash'
 // redux
 import {
@@ -35,6 +35,7 @@ import {
   updateCurrentActiveBoard
 } from '~/redux/activeBoard/activeBoardSlice'
 import { useDispatch, useSelector } from 'react-redux'
+import ToggleFocusInput from '~/components/Form/ToggleFocusInput'
 
 
 function Column({ column }) {
@@ -138,6 +139,22 @@ function Column({ column }) {
     }).catch(() => {})
   }
 
+  const onUpdateColumnTitle = (newTitle) => {
+    console.log('🚀 ~ onUpdateColumnTitle ~ newTitle:', newTitle)
+    // call api
+    // ở đây ta sẽ xử lý y như lúc làm mấy cái kéo thả column hay card á
+    // ta sẽ update lại dữ liệu trong redux vì redux giống như cái sate tổng vậy mục đích là để UI/UX mượt mà
+    // update state board
+    const newBoard = cloneDeep(board)
+    const columnToUpdate = newBoard.columns.find(c => c._id === column._id)
+    if (columnToUpdate) {
+      columnToUpdate.title = newTitle
+    }
+    dispatch(updateCurrentActiveBoard(newBoard))
+    // call api
+    updateColumnDetailsAPI(column._id, { title: newTitle })
+  }
+
   return (
     <div ref={setNodeRef} style={dndKitColumnStyle} {...attributes} >
       {/* Box Column 01 */}
@@ -160,11 +177,16 @@ function Column({ column }) {
           alignItems: 'center',
           justifyContent: 'space-between'
         }}>
-          <Typography variant='h6' color="initial" sx={{
+          {/* <Typography variant='h6' color="initial" sx={{
             fontSize: '1rem',
             fontWeight: 'bold',
             cursor: 'pointer'
-          }}>{column?.title}</Typography>
+          }}>{column?.title}</Typography> */}
+          <ToggleFocusInput
+            value={column?.title}
+            onChangedValue={onUpdateColumnTitle}
+            data-no-dnd='true'
+          />
           {/* Dropdown menu */}
           <Box>
             <Tooltip title="More option">
