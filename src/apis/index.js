@@ -70,3 +70,8 @@ export const createNewBoardAPI = async (newBoardData) => {
   toast.success('Board created successfully!', { theme: 'colored' })
   return response.data
 }
+
+export const updateCardDetailsAPI = async (cardId, updateCard) => {
+  const response = await authorizedAxiosInstance.put(`${API_ENDPOINT}/v1/cards/${cardId}`, updateCard)
+  return response.data
+}

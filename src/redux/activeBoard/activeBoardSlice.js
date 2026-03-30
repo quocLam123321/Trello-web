@@ -36,6 +36,23 @@ export const activeBoardSlice = createSlice({
 
       // update lại dữ liệu của currentActiveBoard
       state.currentActiveBoard = board
+    },
+    updateCardInBoard: (state, action) => {
+      // update nested data, làm chay nha ko có magic nào ở đây đâu
+      // đi sâu xuống cái board để tìm cái card cần update
+      const newCardData = action.payload
+      // tìm column của cái card cần update
+      const columnToFind = state.currentActiveBoard.columns.find(c => c._id === newCardData.columnId)
+      if (columnToFind) {
+        // card cần update
+        const cardToUpdate = columnToFind.cards.find(c => c._id === newCardData._id)
+        if (cardToUpdate) {
+          // update card
+          Object.keys(newCardData).forEach(key => {
+            cardToUpdate[key] = newCardData[key]
+          })
+        }
+      }
     }
   },
   // extraReducers: nơi xử lý dữ liệu đồng bộ
@@ -43,6 +60,9 @@ export const activeBoardSlice = createSlice({
     builder.addCase(fetchBoarDetailsAPI.fulfilled, (state, action) => {
       // action.payload ở đây chính là cái response.data của hàm call api trả về
       let board = action.payload
+
+      // xử lý 2 mảng ownerIds và memberIds thành mảng users
+      board.FE_allUsers = board.owners.concat(board.members)
 
       // xử lý dữ liệu nếu cần thiết
       // sort luôn ở đây
@@ -67,7 +87,7 @@ export const activeBoardSlice = createSlice({
 
 // Actions: Là nơi dành cho các components bên dưới gọi bằng dispatch() tới nó để cập nhật lại dữ liệu thông qua reducer (chạy đồng bộ).
 // Để ý ở trên thì không thấy properties actions đâu cả, bởi vì những cái actions này đơn giản là được thằng redux tạo tự động theo tên của reducer nhé.
-export const { updateCurrentActiveBoard } = activeBoardSlice.actions
+export const { updateCurrentActiveBoard, updateCardInBoard } = activeBoardSlice.actions
 
 // Selectors: Là nơi dành cho các components bên dưới gọi bằng useSelector() để lấy dữ liệu từ store.
 // Để ý ở trên thì không thấy properties selectors đâu cả, bởi vì những cái selectors này đơn giản là được thằng redux tạo tự động theo tên của slice nhé.

@@ -22,17 +22,26 @@ import { useDispatch, useSelector } from 'react-redux'
 // routerDom
 import { useParams } from 'react-router-dom'
 import PageLoadingSpinner from '~/components/Loading/PageLoadingSpinner'
+import ActiveCard from '~/components/Modal/ActiveCard/ActiveCard'
+import { selectCurrentActiveCard } from '~/redux/activeCard/activeCardSlice'
 
 function Board() {
   const dispatch = useDispatch()
   const board = useSelector(selectCurrentActiveBoard)
   // const [board, setBoard] = useState(null)
 
+  const activeCard = useSelector(selectCurrentActiveCard)
+
   const { boardId } = useParams()
 
   useEffect(() => {
     //call api
-    dispatch(fetchBoarDetailsAPI(boardId))
+    const promise = dispatch(fetchBoarDetailsAPI(boardId))
+    // fix cái vụ bị flickering khi mà ko xóa dữ liệu activeBoard mà đã truy cập vào board khác, dẫn đến việc dữ liệu cũ vẫn còn tồn tại trong thời gian chờ api trả về
+    return () => {
+      promise.abort()
+      dispatch(updateCurrentActiveBoard(null))
+    }
   }, [dispatch, boardId])
 
 
@@ -98,6 +107,8 @@ function Board() {
 
   return (
     <Container disableGutters maxWidth={false} sx={{ height: '100vh' }}>
+      {/* Model active card, check đóng/mở dựa theo điều kiện có tồn tại active card trong redux hay ko thì mới render. Mỗi thời điểm  chỉ tồn tại duy nhất 1 active card đang được active */}
+      {activeCard && <ActiveCard />}
       <AppBar />
       <BoardBar board={board} />
       <BoardContent
