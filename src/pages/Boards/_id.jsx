@@ -23,14 +23,11 @@ import { useDispatch, useSelector } from 'react-redux'
 import { useParams } from 'react-router-dom'
 import PageLoadingSpinner from '~/components/Loading/PageLoadingSpinner'
 import ActiveCard from '~/components/Modal/ActiveCard/ActiveCard'
-import { selectCurrentActiveCard } from '~/redux/activeCard/activeCardSlice'
 
 function Board() {
   const dispatch = useDispatch()
   const board = useSelector(selectCurrentActiveBoard)
   // const [board, setBoard] = useState(null)
-
-  const activeCard = useSelector(selectCurrentActiveCard)
 
   const { boardId } = useParams()
 
@@ -107,8 +104,8 @@ function Board() {
 
   return (
     <Container disableGutters maxWidth={false} sx={{ height: '100vh' }}>
-      {/* Model active card, check đóng/mở dựa theo điều kiện có tồn tại active card trong redux hay ko thì mới render. Mỗi thời điểm  chỉ tồn tại duy nhất 1 active card đang được active */}
-      {activeCard && <ActiveCard />}
+      {/* Model active card, check đóng/mở dựa theo điều kiện của biến isShowModalActiveCard trong redux */}
+      <ActiveCard />
       <AppBar />
       <BoardBar board={board} />
       <BoardContent
