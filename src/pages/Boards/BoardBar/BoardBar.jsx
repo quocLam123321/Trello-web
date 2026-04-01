@@ -10,6 +10,7 @@ import Button from '@mui/material/Button'
 import PersonAddAltIcon from '@mui/icons-material/PersonAddAlt'
 import { capitalizeFirstLetter } from '~/utils/formatters'
 import BoardUserGroup from './BoardUserGroup'
+import InviteBoardUser from './InviteBoardUser'
 
 
 const menuStyle = {
@@ -82,7 +83,7 @@ function BoardBar({ board }) {
         alignItems: 'center',
         gap: 2
       }}>
-        <Button startIcon={<PersonAddAltIcon />} variant="outlined">Invite</Button>
+        <InviteBoardUser boardId={board?._id} />
         {/* Xử lý hiển thị ds thành viên board */}
         <BoardUserGroup boardUsers={board?.FE_allUsers} />
       </Box>

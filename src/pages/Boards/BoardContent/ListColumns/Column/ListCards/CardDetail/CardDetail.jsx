@@ -11,7 +11,7 @@ import Button from '@mui/material/Button'
 import { useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { useDispatch } from 'react-redux'
-import { updateCurrentActiveCard } from '~/redux/activeCard/activeCardSlice'
+import { showModalActiveCard, updateCurrentActiveCard } from '~/redux/activeCard/activeCardSlice'
 
 function CardDetail({ card }) {
   const dispatch = useDispatch()
@@ -35,6 +35,8 @@ function CardDetail({ card }) {
 
   const setActiveCardToRedux = () => {
     dispatch(updateCurrentActiveCard(card))
+    // show cái modal active card
+    dispatch(showModalActiveCard())
   }
 
   return (

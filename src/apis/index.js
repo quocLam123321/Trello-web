@@ -75,3 +75,9 @@ export const updateCardDetailsAPI = async (cardId, updateCard) => {
   const response = await authorizedAxiosInstance.put(`${API_ENDPOINT}/v1/cards/${cardId}`, updateCard)
   return response.data
 }
+
+export const inviteUserToBoardAPI = async (data) => {
+  const response = await authorizedAxiosInstance.post(`${API_ENDPOINT}/v1/invitations/board`, data)
+  toast.success('User invited successfully!', { theme: 'colored' })
+  return response.data
+}
