@@ -28,16 +28,21 @@ const persistor = persistStore(store)
 import { injectStore } from './utils/authorizeAxios'
 injectStore(store)
 
+// cấu hình socket.io phía client tại đây và export ra biến socketIoInstance > đã dời qua thư mục utils
+// import { io } from 'socket.io-client'
+// import { API_ENDPOINT } from './utils/constant'
+// export const socketIoInstance = io(API_ENDPOINT)
+
 ReactDOM.createRoot(document.getElementById('root')).render(
-  <BrowserRouter
-    basename='/'
-    future={{
-      v7_startTransition: true,
-      v7_relativeSplatPath: true
-    }}
-  >
-    <Provider store={store}>
-      <PersistGate persistor={persistor}>
+  <Provider store={store}>
+    <PersistGate persistor={persistor}>
+      <BrowserRouter
+        basename='/'
+        future={{
+          v7_startTransition: true,
+          v7_relativeSplatPath: true
+        }}
+      >
         <CssVarsProvider theme={theme}>
           <ConfirmProvider defaultOptions={{
             'confirmationButtonProps' : { color: 'success', variant: 'outlined' },
@@ -50,7 +55,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             <ToastContainer/>
           </ConfirmProvider>
         </CssVarsProvider>
-      </PersistGate>
-    </Provider>
-  </BrowserRouter>
+      </BrowserRouter>
+    </PersistGate>
+  </Provider>
 )

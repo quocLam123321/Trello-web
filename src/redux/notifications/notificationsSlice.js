@@ -18,7 +18,7 @@ export const fetchInvitationsAPI = createAsyncThunk(
 export const updateBoardInvitationAPI = createAsyncThunk(
   'notifications/updateBoardInvitationAPI',
   async ({ invitationId, status }) => {
-    const response = await authorizedAxiosInstance.put(`${API_ENDPOINT}/v1/invitations/${invitationId}`, { status })
+    const response = await authorizedAxiosInstance.put(`${API_ENDPOINT}/v1/invitations/board/${invitationId}`, { status })
     return response.data
   }
 )

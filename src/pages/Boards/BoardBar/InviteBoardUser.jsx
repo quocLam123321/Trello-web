@@ -10,6 +10,7 @@ import { useForm } from 'react-hook-form'
 import { EMAIL_RULE, FIELD_REQUIRED_MESSAGE, EMAIL_RULE_MESSAGE } from '~/utils/validators'
 import FieldErrorAlert from '~/components/Form/FieldErrorAlert'
 import { inviteUserToBoardAPI } from '~/apis'
+import { socketIoInstance } from '~/utils/socketInstance'
 
 function InviteBoardUser({ boardId }) {
   /**
@@ -29,13 +30,13 @@ function InviteBoardUser({ boardId }) {
     const { inviteeEmail } = data
     // console.log('inviteeEmail:', inviteeEmail)
     inviteUserToBoardAPI({ inviteeEmail, boardId })
-      .then(() => {
+      .then(invitation => {
         // Clear thẻ input sử dụng react-hook-form bằng setValue
         setValue('inviteeEmail', null)
         setAnchorPopoverElement(null)
 
-        // mời xong thì đồng thời gửi mail sự kiện socket lên server (realtime)
-        // ...
+        // mời xong thì đồng thời gửi/emit sự kiện socket lên server (realtime) > FE_USER_INVITED_TO_BOARD
+        socketIoInstance.emit('FE_USER_INVITED_TO_BOARD', invitation)
       })
   }
 
