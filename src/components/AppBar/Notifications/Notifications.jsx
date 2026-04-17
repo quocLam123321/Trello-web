@@ -14,7 +14,10 @@ import GroupAddIcon from '@mui/icons-material/GroupAdd'
 import DoneIcon from '@mui/icons-material/Done'
 import NotInterestedIcon from '@mui/icons-material/NotInterested'
 import { useDispatch, useSelector } from 'react-redux'
-import { fetchInvitationsAPI, selectCurrentNotifications, updateBoardInvitationAPI } from '~/redux/notifications/notificationsSlice'
+import { addNotification, fetchInvitationsAPI, selectCurrentNotifications, updateBoardInvitationAPI } from '~/redux/notifications/notificationsSlice'
+import { socketIoInstance } from '~/utils/socketInstance'
+import { selectCurrentUser } from '~/redux/user/userSlice'
+import { useNavigate } from 'react-router-dom'
 
 const BOARD_INVITATION_STATUS = {
   PENDING: 'PENDING',
@@ -24,27 +27,56 @@ const BOARD_INVITATION_STATUS = {
 
 function Notifications() {
   const [anchorEl, setAnchorEl] = useState(null)
+  const [isReadNotification, setIsReadNotification] = useState(false)
   const open = Boolean(anchorEl)
   const handleClickNotificationIcon = (event) => {
     setAnchorEl(event.currentTarget)
   }
   const handleClose = () => {
     setAnchorEl(null)
+    setIsReadNotification(false)
   }
 
   // lấy dữ liệu notifications từ redux
   const notifications = useSelector(selectCurrentNotifications)
   // fetch notifications
   const dispatch = useDispatch()
+  const navigate = useNavigate()
+  const currentUser = useSelector(selectCurrentUser)
+
   useEffect(() => {
     dispatch(fetchInvitationsAPI())
-  }, [dispatch])
+
+    // tạo function xử lý khi nhận được sự kiện realtime từ server
+    const onReceiveNewInvitation = (invitation) => {
+      // nếu user hiện tại đang lưu trong redux là thằng invitee trong bản ghi invitation
+      if (invitation.inviteeId === currentUser._id) {
+        // b1: thêm bản ghi invitation mới vào redux
+        dispatch(addNotification(invitation))
+        // b2: update trạng thái có thông báo đến
+        setIsReadNotification(true)
+      }
+    }
+
+    // lắng nghe sự kiện realtime từ server > BE_USER_INVITED_TO_BOARD
+    socketIoInstance.on('BE_USER_INVITED_TO_BOARD', onReceiveNewInvitation)
+
+    // cleanup function để tránh tình trạng bị trùng lặp sự kiện khi component unmount hoặc re-render nhiều lần
+    return () => {
+      socketIoInstance.off('BE_USER_INVITED_TO_BOARD', onReceiveNewInvitation)
+    }
+  }, [dispatch, currentUser._id])
 
   const updateBoardInvitation = (status, invitationId) => {
-    console.log('status: ', status, 'invitationId: ', invitationId)
+    // console.log('status: ', status, 'invitationId: ', invitationId)
     dispatch(updateBoardInvitationAPI({ invitationId, status }))
       .then(res => {
-        console.log('🚀 ~ updateBoardInvitation ~ res:', res)
+        // console.log('🚀 ~ updateBoardInvitation ~ res:', res)
+        // console.log(res.payload?.boardInvitation?.boardId)
+        // nếu user accept thì sẽ tự động chuyển hướng sang board đó, còn nếu reject thì sẽ không có gì xảy ra
+        if (status === BOARD_INVITATION_STATUS.ACCEPTED) {
+          navigate(`/boards/${res.payload?.boardInvitation?.boardId}`)
+        }
       })
   }
 
@@ -54,7 +86,8 @@ function Notifications() {
         <Badge
           color="warning"
           // variant="none"
-          variant="dot"
+          // variant="dot"
+          variant={isReadNotification ? 'dot' : 'none'}
           sx={{ cursor: 'pointer' }}
           id="basic-button-open-notification"
           aria-controls={open ? 'basic-notification-drop-down' : undefined}
@@ -64,7 +97,7 @@ function Notifications() {
         >
           <NotificationsNoneIcon sx={{
             // color: 'white'
-            color: 'yellow'
+            color: isReadNotification ? 'yellow' : 'white'
           }} />
         </Badge>
       </Tooltip>
