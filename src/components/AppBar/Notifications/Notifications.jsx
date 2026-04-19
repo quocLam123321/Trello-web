@@ -74,7 +74,7 @@ function Notifications() {
         // console.log('🚀 ~ updateBoardInvitation ~ res:', res)
         // console.log(res.payload?.boardInvitation?.boardId)
         // nếu user accept thì sẽ tự động chuyển hướng sang board đó, còn nếu reject thì sẽ không có gì xảy ra
-        if (status === BOARD_INVITATION_STATUS.ACCEPTED) {
+        if (res.payload?.boardInvitation?.status === BOARD_INVITATION_STATUS.ACCEPTED) {
           navigate(`/boards/${res.payload?.boardInvitation?.boardId}`)
         }
       })
