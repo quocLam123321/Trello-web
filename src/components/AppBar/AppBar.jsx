@@ -9,15 +9,13 @@ import Recent from './Menus/Recent'
 import Starred from './Menus/Starred'
 import Templates from './Menus/Templates'
 import Button from '@mui/material/Button'
-import TextField from '@mui/material/TextField'
-import Badge from '@mui/material/Badge'
-import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone'
 import Tooltip from '@mui/material/Tooltip'
 import HelpOutlineIcon from '@mui/icons-material/HelpOutline'
 import Profiles from './Menus/Profiles'
 import LibraryAddIcon from '@mui/icons-material/LibraryAdd'
 import { Link } from 'react-router-dom'
 import Notifications from './Notifications/Notifications'
+import AutoCompleteSearchBoard from './SearchBoards/AutoCompleteSearchBoard'
 
 function AppBar() {
   return (
@@ -64,7 +62,7 @@ function AppBar() {
         alignItems: 'center',
         gap: 1
       }}>
-        <TextField id="outlined-search" label="Search..." type="search" size='small' sx={{ minWidth: 120 }} />
+        <AutoCompleteSearchBoard />
         <ModeSelect />
         {/* Xử lý hiển thị thông báo */}
         <Notifications />
