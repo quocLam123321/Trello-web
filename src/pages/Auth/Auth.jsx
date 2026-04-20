@@ -25,7 +25,7 @@ function Auth() {
       minHeight: '100vh',
       alignItems: 'center',
       justifyContent: 'flex-start',
-      background: 'url("src/assets/auth/login-register-bg.jpg")',
+      background: 'url("https://res.cloudinary.com/dh7jjtfsx/image/upload/v1776689603/lofi-image-for-background-generative-ai-photo_vxmfap.jpg")',
       backgroundRepeat: 'no-repeat',
       backgroundSize: 'cover',
       backgroundPosition: 'center',
