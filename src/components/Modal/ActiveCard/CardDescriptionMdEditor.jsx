@@ -9,7 +9,7 @@ import EditNoteIcon from '@mui/icons-material/EditNote'
 // const markdownValueExample = `
 //   *\`Markdown Content Example:\`*
 
-//   **Hello world | TrungQuanDev - Một Lập Trình Viên | Trello MERN Stack Advanced**
+//   **Hello world | Trello MERN Stack Advanced**
 //   [![](https://res.cloudinary.com/dh7jjtfsx/image/upload/v1774082083/Trello-user-avatar/uxms7hh4yqaw9eflqi0c.jpg)
 //   \`\`\`javascript
 //   import React from "react"
